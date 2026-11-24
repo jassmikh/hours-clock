@@ -292,6 +292,7 @@ body.on .punch-btn {
 .total-hrs { font-size: 13px; color: var(--print-muted); font-variant-numeric: tabular-nums; }
 .pay-val { font-size: 20px; font-weight: 750; line-height: 1.25; font-variant-numeric: tabular-nums; }
 .pay-ot { font-size: 12px; color: var(--print-muted); }
+.pay-net { font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
 .pay-ot:empty { display: none; }
 .rate-link {
   max-width: 12em;
@@ -470,7 +471,7 @@ dialog.sheet::backdrop { background: rgba(4, 9, 7, .58); }
     <button type="button" class="punch-btn" id="punchBtn"><span class="pb-label">Clock in</span></button>
     <dl class="stats">
       <div><dt>Today</dt><dd data-live="today"></dd></div>
-      <div><dt>This week</dt><dd data-live="week"></dd><dd class="stat-pay" data-live="weekpay"></dd></div>
+      <div><dt>This week</dt><dd data-live="week"></dd><dd class="stat-pay" data-live="weekpay"></dd><dd class="stat-pay" data-live="weeknet"></dd></div>
     </dl>
   </section>
 
@@ -546,6 +547,7 @@ dialog.sheet::backdrop { background: rgba(4, 9, 7, .58); }
     </label>
     <p class="form-error" data-error role="alert"></p>
     <label class="switch-row"><span>Pay overtime at 1.5× after 40 hours a week</span><input type="checkbox" switch name="ot"></label>
+    <p class="note">Take-home is an estimate for a single filer with a standard W-4 living in NYC: federal, state and city income tax, Social Security, Medicare, Paid Family Leave and disability. Your paystub may differ by a few dollars.</p>
 
     <h3 class="sheet-sub">Backup</h3>
     <p class="note">Your hours are saved only on this phone. Export a backup now and then and keep it in iCloud Drive. It opens in Numbers or Excel, and Restore brings it back here.</p>
@@ -568,7 +570,7 @@ dialog.sheet::backdrop { background: rgba(4, 9, 7, .58); }
 'use strict';
 
 /* ================= Settings ================= */
-const APP_VERSION = '1.0';
+const APP_VERSION = '1.1';
 const STORE_KEY = 'hours.v1';
 const HINT_KEY = 'hours.hintDismissed';
 const MIN = 60 * 1000;
@@ -694,6 +696,32 @@ function payFor(ms) {
   return { pay: (hrs - ot) * state.rate + ot * state.rate * 1.5, ot };
 }
 
+// Rough take-home for a single NYC resident with a standard W-4 (2026 rates).
+// Weekly pay is treated as if every week of the year looked like this one.
+const FED = [[12400, .10], [50400, .12], [105700, .22], [201775, .24], [256225, .32], [640600, .35], [Infinity, .37]];
+const NYS = [[8500, .039], [11700, .044], [13900, .0515], [80650, .054], [215400, .059], [1077550, .0685], [Infinity, .0965]];
+const NYC = [[12000, .03078], [25000, .03762], [50000, .03819], [Infinity, .03876]];
+function bracketTax(income, brackets) {
+  let tax = 0, prev = 0;
+  for (const [cap, rate] of brackets) {
+    if (income <= prev) break;
+    tax += (Math.min(income, cap) - prev) * rate;
+    prev = cap;
+  }
+  return tax;
+}
+function takeHome(gross) {
+  if (!(gross > 0)) return 0;
+  const yearly = gross * 52;
+  const federal = bracketTax(Math.max(0, yearly - 16100), FED) / 52;
+  const state = bracketTax(Math.max(0, yearly - 8000), NYS) / 52;
+  const city = bracketTax(Math.max(0, yearly - 8000), NYC) / 52;
+  const socialSecurityMedicare = gross * .0765;
+  const paidFamilyLeave = gross * .00432;
+  const disability = Math.min(gross * .005, .60);
+  return Math.max(0, gross - federal - state - city - socialSecurityMedicare - paidFamilyLeave - disability);
+}
+
 /* ================= Formatting ================= */
 
 const fmtTimeI = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
@@ -807,7 +835,7 @@ function cardHTML(ws, now, current) {
     </header>` : '';
   const pay = state.rate == null
     ? `<button type="button" class="rate-link" data-action="settings">Add your hourly rate to see pay</button>`
-    : `<div class="pay"><span class="pay-label">Est. pay before taxes</span><span class="pay-val" data-live="wkpay|${ws}"></span><span class="pay-ot" data-live="wkot|${ws}"></span></div>`;
+    : `<div class="pay"><span class="pay-label">Est. pay before taxes</span><span class="pay-val" data-live="wkpay|${ws}"></span><span class="pay-net" data-live="wknet|${ws}"></span><span class="pay-ot" data-live="wkot|${ws}"></span></div>`;
   return `
     <article class="card">
       ${head}
@@ -875,6 +903,8 @@ function updateLive(now) {
     else if (kind === 'wk') text = fmtDur(t.week.get(+arg) || 0);
     else if (kind === 'wkhrs') text = fmtHrs(t.week.get(+arg) || 0) + ' hrs';
     else if (kind === 'wkpay') { const p = payFor(t.week.get(+arg) || 0); text = p ? money.format(p.pay) : ''; }
+    else if (kind === 'weeknet') { const p = payFor(t.week.get(ws) || 0); text = p ? money.format(takeHome(p.pay)) + ' after tax' : ''; }
+    else if (kind === 'wknet') { const p = payFor(t.week.get(+arg) || 0); text = p ? money.format(takeHome(p.pay)) + ' after NYC taxes' : ''; }
     else if (kind === 'wkot') text = otText(payFor(t.week.get(+arg) || 0));
     if (el.textContent !== text) el.textContent = text;
   }
