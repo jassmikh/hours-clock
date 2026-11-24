@@ -1,0 +1,15 @@
+{
+  "name": "Hours",
+  "short_name": "Hours",
+  "description": "One-tap clock in and out, with daily and weekly totals.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1c2b26",
+  "theme_color": "#1c2b26",
+  "icons": [
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

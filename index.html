@@ -1,0 +1,1353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'">
+<title>Hours</title>
+<meta name="description" content="One-tap clock in and out, with daily and weekly totals.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hours">
+<meta name="theme-color" content="#1c2b26">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+/* Doto, dot-matrix type like a punch clock prints. SIL Open Font License 1.1, (c) The Doto Project Authors. */
+@font-face {
+  font-family: "Doto";
+  src: url("data:font/woff2;base64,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") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --enamel: #1c2b26;
+  --enamel-deep: #111b17;
+  --enamel-raised: #263a32;
+  --rule: rgba(243, 236, 217, .12);
+  --cream: #f3ecd9;
+  --cream-muted: #a5b4a9;
+  --card: #f2e7c9;
+  --card-rule: #dccb9e;
+  --print: #46391f;
+  --print-muted: #85764f;
+  --ink-in: #43388f;
+  --ink-out: #b3302a;
+  --signal: #d4433a;
+  --highlight: rgba(255, 208, 64, .40);
+  --dots: "Doto", ui-monospace, Menlo, monospace;
+  --ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--enamel); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html:has(dialog[open]) { overflow: hidden; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--enamel);
+  color: var(--cream);
+  font: 400 16px/1.45 var(--ui);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.app {
+  max-width: 520px;
+  margin: 0 auto;
+  padding:
+    calc(env(safe-area-inset-top) + 4px)
+    calc(env(safe-area-inset-right) + 16px)
+    calc(env(safe-area-inset-bottom) + 40px)
+    calc(env(safe-area-inset-left) + 16px);
+}
+
+/* ---------- top bar ---------- */
+.topbar { display: flex; align-items: center; justify-content: space-between; height: 50px; }
+.brand {
+  margin: 0;
+  font: 900 26px/1 var(--dots);
+  font-variation-settings: "ROND" 100;
+  letter-spacing: -.03em;
+}
+.icon-btn {
+  width: 44px; height: 44px; margin-right: -10px;
+  display: grid; place-items: center;
+  border: 0; border-radius: 50%;
+  background: transparent; color: var(--cream-muted);
+}
+.icon-btn:active { background: var(--rule); }
+
+/* ---------- the clock ---------- */
+.machine { display: flex; flex-direction: column; align-items: center; padding-top: 6px; }
+.display {
+  width: 100%;
+  text-align: center;
+  background: var(--enamel-deep);
+  border-radius: 22px;
+  padding: 16px 12px 18px;
+  box-shadow:
+    inset 0 2px 10px rgba(0, 0, 0, .5),
+    inset 0 0 0 1px rgba(0, 0, 0, .35),
+    0 1px 0 rgba(255, 255, 255, .06);
+}
+.disp-label {
+  margin: 0;
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 600;
+  color: var(--cream-muted);
+}
+body.on .disp-label { color: var(--cream); }
+.disp-digits {
+  margin: 8px 0 6px;
+  font-family: var(--dots);
+  font-weight: 900;
+  font-variation-settings: "ROND" 100;
+  font-size: clamp(54px, 18vw, 84px);
+  line-height: 1;
+  letter-spacing: -.07em;
+  white-space: nowrap;
+  color: var(--cream);
+  text-shadow: 0 0 24px rgba(243, 236, 217, .16);
+}
+.disp-digits .ap { font-size: .3em; letter-spacing: 0; margin-left: .35em; vertical-align: .2em; }
+
+/* The font's own colon is two plus-shaped clusters that read like "‡".
+   This draws a plain colon on the same dot grid: two 2×2 blocks of dots. */
+.colon { display: inline-block; position: relative; width: .4em; height: .6em; vertical-align: baseline; letter-spacing: 0; }
+.colon > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.colon::before, .colon::after {
+  content: "";
+  position: absolute; left: .105em;
+  width: .09em; height: .09em; border-radius: 50%;
+  background: currentColor;
+  box-shadow: .1em 0 0 currentColor, 0 -.1em 0 currentColor, .1em -.1em 0 currentColor;
+}
+.colon::before { bottom: .105em; }
+.colon::after { bottom: .405em; }
+.disp-sub { margin: 0; font-size: 15px; color: var(--cream-muted); }
+.live-dot {
+  display: inline-block; flex: none;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 3px rgba(212, 67, 58, .25);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse { 50% { opacity: .35; } }
+
+.punch-btn {
+  margin: 30px 0 26px;
+  width: 184px; height: 184px;
+  border: 0; border-radius: 50%;
+  background: var(--cream);
+  color: var(--enamel);
+  font: 700 24px/1 var(--ui);
+  letter-spacing: -.01em;
+  box-shadow:
+    0 0 0 10px rgba(243, 236, 217, .06),
+    0 0 0 11px rgba(243, 236, 217, .12),
+    0 16px 30px -10px rgba(0, 0, 0, .7),
+    inset 0 -7px 0 rgba(0, 0, 0, .13);
+  transition: transform .12s ease, background-color .3s ease, color .3s ease, opacity .25s ease;
+}
+.punch-btn:active { transform: scale(.96); }
+body.on .punch-btn {
+  background: var(--signal);
+  color: #fff6ee;
+  box-shadow:
+    0 0 0 10px rgba(212, 67, 58, .12),
+    0 0 0 11px rgba(212, 67, 58, .26),
+    0 16px 30px -10px rgba(0, 0, 0, .7),
+    inset 0 -7px 0 rgba(0, 0, 0, .16);
+}
+.punch-btn.locked { opacity: .6; }
+
+.stats {
+  width: 100%;
+  margin: 0;
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+}
+.stats > div { padding: 12px 6px 0; }
+.stats > div + div { border-left: 1px solid var(--rule); }
+.stats dt { font-size: 13px; color: var(--cream-muted); }
+.stats dd { margin: 2px 0 0; font-size: 23px; font-weight: 650; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.stats dd.stat-pay { margin: 0; font-size: 14px; font-weight: 500; color: var(--cream-muted); }
+.stats dd:empty { display: none; }
+
+.warn {
+  margin-top: 22px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 12px 12px 14px;
+  border-radius: 14px;
+  background: rgba(212, 67, 58, .16);
+  border: 1px solid rgba(212, 67, 58, .5);
+}
+.warn p { margin: 0; flex: 1; font-size: 15px; line-height: 1.35; }
+.warn-btn { flex: none; border: 0; border-radius: 10px; padding: 11px 14px; background: var(--signal); color: #fff6ee; font-weight: 650; }
+
+/* ---------- the time card ---------- */
+.card {
+  margin-top: 28px;
+  background: var(--card);
+  color: var(--print);
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .4),
+    0 2px 3px rgba(0, 0, 0, .25),
+    0 22px 36px -18px rgba(0, 0, 0, .7);
+}
+.card-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+  padding: 16px 16px 11px;
+  border-bottom: 2px solid rgba(70, 57, 31, .7);
+}
+.card-title { margin: 0; font-size: 19px; font-weight: 750; letter-spacing: -.01em; }
+.card-range { margin: 1px 0 0; font-size: 14px; color: var(--print-muted); }
+.add-btn {
+  flex: none;
+  border: 0; background: transparent;
+  color: var(--ink-in);
+  font-size: 15px; font-weight: 700;
+  padding: 10px 2px 8px 12px;
+  margin: -10px -2px -6px 0;
+}
+.add-btn:active { opacity: .6; }
+
+.days { list-style: none; margin: 0; padding: 0; }
+.day { padding: 9px 16px 10px; border-top: 1px solid var(--card-rule); }
+.day:first-child { border-top: 0; }
+.day.today { background: var(--highlight); }
+.day-head { display: flex; align-items: baseline; gap: 6px; min-height: 22px; }
+.dname { width: 2.5em; font-size: 15px; font-weight: 750; }
+.ddate { font-size: 14px; color: var(--print-muted); }
+.dtotal { margin-left: auto; font-size: 15px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.day.empty { padding-top: 7px; padding-bottom: 7px; }
+.day.empty .dname, .day.empty .ddate { opacity: .55; }
+.day.today .dname, .day.today .ddate { opacity: 1; }
+
+.punches { list-style: none; margin: 3px 0 0; padding: 0; }
+.punch {
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 -6px; padding: 7px 6px;
+  width: calc(100% + 12px);
+  border: 0; border-radius: 6px;
+  background: transparent; color: inherit;
+  text-align: left;
+}
+.punch:active { background: rgba(70, 57, 31, .09); }
+.times { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 8px; }
+.stamp {
+  display: inline-block;
+  font-family: var(--dots);
+  font-weight: 900;
+  font-variation-settings: "ROND" 100;
+  font-size: 21px;
+  line-height: 1;
+  letter-spacing: -.06em;
+  white-space: nowrap;
+  transform: rotate(var(--rot, 0deg));
+  mix-blend-mode: multiply;
+}
+.stamp small { font-size: 12px; letter-spacing: -.02em; margin-left: 4px; }
+.stamp sup { font: 700 11px/1 var(--ui); letter-spacing: 0; margin-left: 3px; vertical-align: 7px; }
+.stamp.in { color: var(--ink-in); }
+.stamp.out { color: var(--ink-out); }
+.stamp.fresh { animation: stamp .55s cubic-bezier(.2, .9, .3, 1.25) both; }
+@keyframes stamp {
+  0% { transform: scale(1.9) rotate(var(--rot, 0deg)); opacity: 0; filter: blur(3px); }
+  55% { opacity: 1; filter: none; }
+  100% { transform: scale(1) rotate(var(--rot, 0deg)); opacity: 1; }
+}
+.dash { color: var(--print-muted); }
+.now-mark { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; color: var(--ink-out); }
+.pdur { flex: none; font-size: 14px; color: var(--print-muted); font-variant-numeric: tabular-nums; }
+.brk { display: flex; justify-content: space-between; padding: 1px 0 1px 1px; font-size: 13px; color: var(--print-muted); font-variant-numeric: tabular-nums; }
+
+.card-foot {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+  padding: 11px 16px 14px;
+  border-top: 2px solid rgba(70, 57, 31, .7);
+}
+.total, .pay { display: grid; }
+.pay { text-align: right; }
+.total-label, .pay-label { font-size: 12px; color: var(--print-muted); }
+.total-val { font-size: 25px; font-weight: 800; letter-spacing: -.015em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.total-hrs { font-size: 13px; color: var(--print-muted); font-variant-numeric: tabular-nums; }
+.pay-val { font-size: 20px; font-weight: 750; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.pay-ot { font-size: 12px; color: var(--print-muted); }
+.pay-ot:empty { display: none; }
+.rate-link {
+  max-width: 12em;
+  border: 0; background: transparent;
+  padding: 6px 0;
+  color: var(--ink-in);
+  font-size: 14px; font-weight: 650; text-align: right; line-height: 1.3;
+}
+.card-hint { margin: 10px 0 0; font-size: 13px; color: var(--cream-muted); text-align: center; }
+
+/* ---------- earlier weeks ---------- */
+.earlier { margin-top: 34px; }
+.section-title { margin: 0 0 6px; font-size: 15px; font-weight: 650; color: var(--cream-muted); }
+.week { border-top: 1px solid var(--rule); }
+.week:last-child { border-bottom: 1px solid var(--rule); }
+.week summary {
+  list-style: none;
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 2px;
+  cursor: pointer;
+  -webkit-user-select: none; user-select: none;
+}
+.week summary::-webkit-details-marker { display: none; }
+.week summary::after {
+  content: "";
+  flex: none;
+  width: 8px; height: 8px; margin: -4px 4px 0 0;
+  border-right: 2px solid var(--cream-muted);
+  border-bottom: 2px solid var(--cream-muted);
+  transform: rotate(45deg);
+  transition: transform .2s ease;
+}
+.week[open] summary::after { transform: rotate(225deg); margin-top: 4px; }
+.wk-range { font-weight: 600; }
+.wk-total { margin-left: auto; font-variant-numeric: tabular-nums; }
+.wk-pay { min-width: 5.6em; text-align: right; color: var(--cream-muted); font-variant-numeric: tabular-nums; }
+.wk-pay:empty { display: none; }
+.week .card { margin: 0 0 18px; }
+
+/* ---------- toast + install hint ---------- */
+.toast {
+  position: fixed; z-index: 30;
+  left: 50%; bottom: calc(env(safe-area-inset-bottom) + 18px);
+  width: max-content; max-width: calc(100% - 24px);
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 6px 6px 16px;
+  min-height: 48px;
+  border-radius: 14px;
+  background: #0d1512;
+  color: var(--cream);
+  font-size: 15px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .55), 0 0 0 1px rgba(243, 236, 217, .08);
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  transition: opacity .2s ease, transform .25s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast span { padding: 6px 4px 6px 0; }
+.toast-undo { border: 0; background: transparent; color: var(--cream); font-weight: 750; padding: 10px 12px; border-radius: 10px; text-decoration: underline; text-underline-offset: 3px; }
+.toast-undo:active { background: var(--rule); }
+
+.install-hint {
+  position: fixed; z-index: 20;
+  left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom) + 12px);
+  max-width: 496px; margin: 0 auto;
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 14px 14px 16px;
+  border-radius: 16px;
+  background: var(--cream); color: var(--enamel);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .5);
+}
+.install-hint p { margin: 0; font-size: 14px; line-height: 1.38; }
+
+/* ---------- sheets ---------- */
+dialog.sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  margin: 0 auto;
+  width: 100%; max-width: 560px;
+  max-height: 92vh; max-height: 92dvh;
+  padding: 0;
+  border: 0; border-radius: 22px 22px 0 0;
+  background: var(--enamel-raised);
+  color: var(--cream);
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, .4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+dialog.sheet[open] { animation: sheet-in .3s cubic-bezier(.2, .8, .2, 1); }
+dialog.sheet::backdrop { background: rgba(4, 9, 7, .58); }
+@keyframes sheet-in { from { transform: translateY(48px); opacity: .3; } }
+.sheet-body {
+  margin: 0;
+  display: grid; gap: 14px;
+  padding: 22px 20px calc(env(safe-area-inset-bottom) + 20px);
+}
+.sheet-title { margin: 0 0 2px; font-size: 21px; font-weight: 750; letter-spacing: -.01em; }
+.sheet-sub { margin: 10px 0 -4px; font-size: 15px; font-weight: 700; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field > span:first-child { font-size: 13px; color: var(--cream-muted); }
+.field input, .money {
+  width: 100%; min-width: 0;
+  min-height: 50px;
+  border-radius: 12px;
+  border: 1px solid var(--rule);
+  background: var(--enamel-deep);
+  color: var(--cream);
+  font-size: 17px;
+}
+.field input { padding: 0 14px; -webkit-appearance: none; appearance: none; }
+.field input[type="date"], .field input[type="time"] { display: flex; align-items: center; }
+.field input::-webkit-date-and-time-value { text-align: left; }
+.field input::-webkit-calendar-picker-indicator { filter: invert(.85); }
+.money { display: flex; align-items: center; padding-left: 14px; }
+.money > span { color: var(--cream-muted); }
+.money input { border: 0; background: transparent; min-height: 48px; padding-left: 6px; }
+.field input:focus-visible, .money:focus-within {
+  outline: none;
+  border-color: rgba(243, 236, 217, .5);
+  box-shadow: 0 0 0 3px rgba(243, 236, 217, .12);
+}
+.money input:focus-visible { outline: none; border: 0; box-shadow: none; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; font-size: 16px; line-height: 1.3; }
+.switch-row input { flex: none; margin: 0; accent-color: #7cc29b; width: 22px; height: 22px; }
+.switch-row input[switch] { width: auto; height: auto; }
+.preview { margin: 0; font-size: 15px; color: var(--cream-muted); }
+.form-error { margin: 0; font-size: 15px; color: #ffb0a6; }
+.field-hint { margin: -6px 0 0; font-size: 13px; color: var(--cream-muted); }
+.preview:empty, .form-error:empty, .field-hint:empty { display: none; }
+.note { margin: 0; font-size: 14px; line-height: 1.42; color: var(--cream-muted); }
+.stack { display: grid; gap: 10px; }
+.sheet-actions { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.sheet-actions .btn { flex: 1; }
+.version { flex: 1; font-size: 13px; color: var(--cream-muted); }
+
+.btn {
+  min-height: 50px;
+  padding: 0 16px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 12px;
+  background: rgba(243, 236, 217, .09);
+  color: var(--cream);
+  font-size: 16px; font-weight: 650;
+  text-align: center;
+  cursor: pointer;
+  -webkit-user-select: none; user-select: none;
+}
+.btn:active { background: rgba(243, 236, 217, .17); }
+.btn.primary { background: var(--cream); color: var(--enamel); }
+.btn.primary:active { background: #ddd5c0; }
+.btn.danger { background: transparent; color: #ff8e82; }
+.btn.danger:disabled { opacity: .35; }
+.btn.small { min-height: 40px; padding: 0 14px; font-size: 15px; background: var(--enamel); color: var(--cream); flex: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <h1 class="brand">Hours</h1>
+    <button type="button" class="icon-btn" data-action="settings" aria-label="Settings">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg>
+    </button>
+  </header>
+
+  <section class="machine" aria-label="Time clock">
+    <div class="display">
+      <p class="disp-label" id="dispLabel">Off the clock</p>
+      <p class="disp-digits" id="dispDigits"></p>
+      <p class="disp-sub" id="dispSub"></p>
+    </div>
+    <button type="button" class="punch-btn" id="punchBtn"><span class="pb-label">Clock in</span></button>
+    <dl class="stats">
+      <div><dt>Today</dt><dd data-live="today"></dd></div>
+      <div><dt>This week</dt><dd data-live="week"></dd><dd class="stat-pay" data-live="weekpay"></dd></div>
+    </dl>
+  </section>
+
+  <div class="warn" id="warn" hidden>
+    <p id="warnText"></p>
+    <button type="button" class="warn-btn" data-action="fix">Fix it</button>
+  </div>
+
+  <div id="cardHost"></div>
+
+  <section class="earlier" id="earlier" hidden>
+    <h2 class="section-title">Earlier weeks</h2>
+    <div id="earlierList"></div>
+  </section>
+</div>
+
+<div class="install-hint" id="installHint" hidden>
+  <p>Add this to your Home Screen first: tap Share, then Add to Home Screen. Hours logged here in Safari won't carry over to the Home Screen app.</p>
+  <button type="button" class="btn small" data-action="dismiss-hint">Got it</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span id="toastMsg"></span>
+  <button type="button" class="toast-undo" id="toastUndo" hidden>Undo</button>
+</div>
+
+<dialog class="sheet" id="addDlg" aria-labelledby="addTitle">
+  <form class="sheet-body" id="addForm" novalidate>
+    <h2 class="sheet-title" id="addTitle" tabindex="-1" autofocus>Add a shift</h2>
+    <label class="field"><span>Date</span><input type="date" name="date"></label>
+    <div class="pair">
+      <label class="field"><span>Clock in</span><input type="time" name="tin"></label>
+      <label class="field"><span>Clock out</span><input type="time" name="tout"></label>
+    </div>
+    <label class="switch-row"><span>I clocked out for a break</span><input type="checkbox" switch name="hasBreak"></label>
+    <div class="pair" id="breakFields" hidden>
+      <label class="field"><span>Break start</span><input type="time" name="bs"></label>
+      <label class="field"><span>Break end</span><input type="time" name="be"></label>
+    </div>
+    <p class="preview" data-preview></p>
+    <p class="form-error" data-error role="alert"></p>
+    <div class="sheet-actions">
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button type="submit" class="btn primary">Add shift</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="sheet" id="editDlg" aria-labelledby="editTitle">
+  <form class="sheet-body" id="editForm" novalidate>
+    <h2 class="sheet-title" id="editTitle" tabindex="-1" autofocus>Edit times</h2>
+    <label class="field"><span>Date</span><input type="date" name="date"></label>
+    <div class="pair">
+      <label class="field"><span>Clock in</span><input type="time" name="tin"></label>
+      <label class="field"><span>Clock out</span><input type="time" name="tout"></label>
+    </div>
+    <p class="field-hint" id="editHint"></p>
+    <p class="preview" data-preview></p>
+    <p class="form-error" data-error role="alert"></p>
+    <div class="sheet-actions">
+      <button type="button" class="btn danger" id="deleteBtn">Delete</button>
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button type="submit" class="btn primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="sheet" id="setDlg" aria-labelledby="setTitle">
+  <form class="sheet-body" id="setForm" novalidate>
+    <h2 class="sheet-title" id="setTitle" tabindex="-1" autofocus>Settings</h2>
+    <label class="field"><span>Hourly rate</span>
+      <span class="money"><span aria-hidden="true">$</span><input type="text" name="rate" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-label="Hourly rate in dollars"></span>
+    </label>
+    <p class="form-error" data-error role="alert"></p>
+    <label class="switch-row"><span>Pay overtime at 1.5× after 40 hours a week</span><input type="checkbox" switch name="ot"></label>
+
+    <h3 class="sheet-sub">Backup</h3>
+    <p class="note">Your hours are saved only on this phone. Export a backup now and then and keep it in iCloud Drive. It opens in Numbers or Excel, and Restore brings it back here.</p>
+    <div class="stack">
+      <button type="button" class="btn" data-action="export">Export backup</button>
+      <label class="btn" for="importFile">Restore from backup</label>
+    </div>
+    <input type="file" id="importFile" class="visually-hidden" accept=".csv,text/csv,text/comma-separated-values,text/plain" tabindex="-1">
+    <p class="note" id="lastExport"></p>
+
+    <button type="button" class="btn danger" data-action="wipe" id="wipeBtn">Delete all shifts</button>
+    <div class="sheet-actions">
+      <span class="version" id="version"></span>
+      <button type="submit" class="btn primary">Done</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+'use strict';
+
+/* ================= Settings ================= */
+const APP_VERSION = '1.0';
+const STORE_KEY = 'hours.v1';
+const HINT_KEY = 'hours.hintDismissed';
+const MIN = 60 * 1000;
+const HOUR = 60 * MIN;
+const LOCK_MS = 2000;            // ignore extra taps right after a punch
+const LONG_SHIFT = 12 * HOUR;    // warn if clocked in longer than this
+const OT_AFTER_HRS = 40;
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const pad = n => String(n).padStart(2, '0');
+
+const punchBtn = $('#punchBtn');
+const dispLabel = $('#dispLabel'), dispDigits = $('#dispDigits'), dispSub = $('#dispSub');
+const warnEl = $('#warn'), warnText = $('#warnText');
+const cardHost = $('#cardHost');
+const earlierEl = $('#earlier'), earlierList = $('#earlierList');
+const toastEl = $('#toast'), toastMsg = $('#toastMsg'), toastUndo = $('#toastUndo');
+const installHint = $('#installHint');
+const addDlg = $('#addDlg'), addForm = $('#addForm'), breakFields = $('#breakFields');
+const editDlg = $('#editDlg'), editForm = $('#editForm'), editTitle = $('#editTitle'), editHint = $('#editHint'), deleteBtn = $('#deleteBtn');
+const setDlg = $('#setDlg'), setForm = $('#setForm'), lastExportEl = $('#lastExport'), wipeBtn = $('#wipeBtn'), importFile = $('#importFile');
+
+/* ================= Saved data =================
+   Everything lives in this phone's browser storage under one key:
+   { sessions: [{ id, start, end }], rate, overtime, lastExport }
+   start/end are milliseconds since 1970; end is null while clocked in. */
+
+function emptyState() {
+  return { sessions: [], rate: null, overtime: true, lastExport: null };
+}
+
+function load() {
+  let raw;
+  try { raw = localStorage.getItem(STORE_KEY); } catch (e) { return emptyState(); }
+  if (!raw) return emptyState();
+  try {
+    const d = JSON.parse(raw);
+    const s = emptyState();
+    if (Array.isArray(d.sessions)) {
+      s.sessions = sortSessions(d.sessions
+        .filter(x => x && Number.isFinite(+x.start) && (x.end == null || Number.isFinite(+x.end)))
+        .map(x => ({ id: String(x.id || newId()), start: +x.start, end: x.end == null ? null : +x.end })));
+    }
+    if (typeof d.rate === 'number' && d.rate > 0 && d.rate < 10000) s.rate = d.rate;
+    if (d.overtime === false) s.overtime = false;
+    if (Number.isFinite(d.lastExport)) s.lastExport = d.lastExport;
+    return s;
+  } catch (e) {
+    // Keep an unreadable copy instead of overwriting it.
+    try { localStorage.setItem(STORE_KEY + '.unreadable-' + Date.now(), raw); } catch (_) {}
+    return emptyState();
+  }
+}
+
+function save() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      v: 1, sessions: state.sessions, rate: state.rate, overtime: state.overtime, lastExport: state.lastExport
+    }));
+    return true;
+  } catch (e) {
+    toast("Couldn't save. Your phone may be out of storage.");
+    return false;
+  }
+}
+
+function newId() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+}
+
+function sortSessions(list) { return list.sort((a, b) => a.start - b.start); }
+
+function openSession() {
+  for (let i = state.sessions.length - 1; i >= 0; i--) {
+    if (state.sessions[i].end == null) return state.sessions[i];
+  }
+  return null;
+}
+
+let state = load();
+
+/* ================= Dates and times =================
+   Days and weeks are built from calendar dates (not by adding hours),
+   so daylight saving changes never shift anything. Weeks run Sunday to Saturday. */
+
+function dayStart(t) { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); }
+function addDays(t, n) { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n).getTime(); }
+function weekStart(t) { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate() - d.getDay()).getTime(); }
+function dayKey(t) { const d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function hhmm(t) { const d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function fromParts(date, time, dayOffset = 0) {
+  const [y, m, d] = date.split('-').map(Number);
+  const [hh, mm] = time.split(':').map(Number);
+  return new Date(y, m - 1, d + dayOffset, hh, mm).getTime();
+}
+function daysBetween(a, b) { return Math.round((dayStart(b) - dayStart(a)) / 86400000); }
+function minuteOf(t) { return Math.floor(t / MIN) * MIN; }
+
+// Time worked counts whole minutes between the stamped times, like a punch clock,
+// so the totals always match the times shown on the card.
+function dur(s, now) { return Math.max(0, minuteOf(s.end == null ? now : s.end) - minuteOf(s.start)); }
+function inRange(a, b) { return state.sessions.filter(s => s.start >= a && s.start < b); }
+function weekList(ws) { return inRange(ws, addDays(ws, 7)); }
+
+// Sums for every session, day and week (a shift counts toward the day it started).
+function totals(now) {
+  const day = new Map(), week = new Map(), sess = new Map();
+  for (const s of state.sessions) {
+    const d = dur(s, now), dk = dayStart(s.start), wk = weekStart(s.start);
+    sess.set(s.id, d);
+    day.set(dk, (day.get(dk) || 0) + d);
+    week.set(wk, (week.get(wk) || 0) + d);
+  }
+  return { day, week, sess };
+}
+
+function payFor(ms) {
+  if (state.rate == null) return null;
+  const hrs = ms / HOUR;
+  const ot = state.overtime ? Math.max(0, hrs - OT_AFTER_HRS) : 0;
+  return { pay: (hrs - ot) * state.rate + ot * state.rate * 1.5, ot };
+}
+
+/* ================= Formatting ================= */
+
+const fmtTimeI = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
+const fmtWeekday = new Intl.DateTimeFormat(undefined, { weekday: 'short' });
+const fmtMonthDay = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' });
+const fmtLongDate = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
+const fmtShortDate = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+const money = new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD' });
+
+function fmtTime(t) { return fmtTimeI.format(t).replace(/ /g, ' '); }
+// Dot-matrix text with the drawn colon in place of the font's.
+function dots(s) { return s.replace(/:/g, '<span class="colon"><span>:</span></span>'); }
+function timeParts(t) {
+  let main = '', ap = '';
+  for (const p of fmtTimeI.formatToParts(t)) {
+    if (p.type === 'dayPeriod') ap = p.value; else main += p.value;
+  }
+  return { main: main.trim(), ap };
+}
+function fmtDur(ms) {
+  const m = Math.floor(ms / MIN), h = Math.floor(m / 60), r = m % 60;
+  return h ? `${h}h ${pad(r)}m` : `${r}m`;
+}
+function fmtHrs(ms) { return (Math.floor(ms / MIN) / 60).toFixed(2); }
+function fmtElapsed(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  return `${Math.floor(s / 3600)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
+}
+function fmtRange(ws) {
+  const a = new Date(ws), b = new Date(addDays(ws, 6));
+  const yr = a.getFullYear() !== new Date().getFullYear() ? `, ${b.getFullYear()}` : '';
+  return a.getMonth() === b.getMonth()
+    ? `${fmtMonthDay.format(a)} – ${b.getDate()}${yr}`
+    : `${fmtMonthDay.format(a)} – ${fmtMonthDay.format(b)}${yr}`;
+}
+function describe(s) {
+  return `${fmtShortDate.format(s.start)}, ${fmtTime(s.start)} – ${s.end == null ? 'now' : fmtTime(s.end)}`;
+}
+function otText(p) { return p && p.ot > 0 ? `Includes ${p.ot.toFixed(2)} overtime hrs` : ''; }
+
+/* ================= Drawing the screen ================= */
+
+let fresh = null;        // the punch just made, so its stamp can animate in
+let shownDay = '';
+const openWeeks = new Set();
+
+function render() {
+  const now = Date.now();
+  shownDay = dayKey(now);
+  renderMachine(now);
+  renderWarning(now);
+
+  const ws = weekStart(now);
+  const hint = state.sessions.length ? 'Tap a time to fix it or delete it.' : 'Missed a shift? Tap + Add shift to log it.';
+  cardHost.innerHTML = cardHTML(ws, now, true) + `<p class="card-hint">${hint}</p>`;
+
+  const weeks = [...new Set(state.sessions.map(s => weekStart(s.start)))].filter(w => w < ws).sort((a, b) => b - a);
+  earlierEl.hidden = weeks.length === 0;
+  earlierList.innerHTML = weeks.map(w => `
+    <details class="week" data-week="${w}"${openWeeks.has(w) ? ' open' : ''}>
+      <summary><span class="wk-range">${fmtRange(w)}</span><span class="wk-total" data-live="wk|${w}"></span><span class="wk-pay" data-live="wkpay|${w}"></span></summary>
+      ${cardHTML(w, now, false)}
+    </details>`).join('');
+
+  updateLive(now);
+  fresh = null;
+}
+
+function renderMachine(now) {
+  const open = openSession();
+  document.body.classList.toggle('on', !!open);
+  punchBtn.querySelector('.pb-label').textContent = open ? 'Clock out' : 'Clock in';
+  if (open) {
+    dispLabel.innerHTML = '<span class="live-dot" aria-hidden="true"></span>On the clock';
+    const sameDay = dayKey(open.start) === dayKey(now);
+    dispSub.textContent = `Since ${fmtTime(open.start)}${sameDay ? '' : ' on ' + fmtShortDate.format(open.start)}`;
+  } else {
+    dispLabel.textContent = 'Off the clock';
+    dispSub.textContent = fmtLongDate.format(now);
+  }
+  renderDigits(now);
+}
+
+function renderDigits(now) {
+  const open = openSession();
+  let html;
+  if (open) {
+    html = dots(fmtElapsed(now - open.start));
+  } else {
+    const p = timeParts(now);
+    html = dots(p.main) + (p.ap ? `<span class="ap">${p.ap}</span>` : '');
+  }
+  if (dispDigits.innerHTML !== html) dispDigits.innerHTML = html;
+}
+
+function renderWarning(now) {
+  const open = openSession();
+  const long = !!open && now - open.start > LONG_SHIFT;
+  warnEl.hidden = !long;
+  if (long) warnText.textContent = `You've been clocked in for ${fmtDur(now - open.start)}. Forgot to clock out?`;
+}
+
+function cardHTML(ws, now, current) {
+  const week = weekList(ws);
+  let days = '';
+  for (let i = 0; i < 7; i++) days += dayHTML(addDays(ws, i), now, week);
+  const head = current ? `
+    <header class="card-head">
+      <div><h2 class="card-title">This week</h2><p class="card-range">${fmtRange(ws)}</p></div>
+      <button type="button" class="add-btn" data-action="add">+ Add shift</button>
+    </header>` : '';
+  const pay = state.rate == null
+    ? `<button type="button" class="rate-link" data-action="settings">Add your hourly rate to see pay</button>`
+    : `<div class="pay"><span class="pay-label">Est. pay before taxes</span><span class="pay-val" data-live="wkpay|${ws}"></span><span class="pay-ot" data-live="wkot|${ws}"></span></div>`;
+  return `
+    <article class="card">
+      ${head}
+      <ol class="days">${days}</ol>
+      <footer class="card-foot">
+        <div class="total"><span class="total-label">Total</span><span class="total-val" data-live="wk|${ws}"></span><span class="total-hrs" data-live="wkhrs|${ws}"></span></div>
+        ${pay}
+      </footer>
+    </article>`;
+}
+
+function dayHTML(ds, now, week) {
+  const next = addDays(ds, 1);
+  const list = week.filter(s => s.start >= ds && s.start < next);
+  const cls = 'day' + (list.length ? '' : ' empty') + (ds === dayStart(now) ? ' today' : '');
+  const head = `<div class="day-head"><span class="dname">${fmtWeekday.format(ds)}</span><span class="ddate">${fmtMonthDay.format(ds)}</span>${list.length ? `<span class="dtotal" data-live="day|${ds}"></span>` : ''}</div>`;
+  if (!list.length) return `<li class="${cls}">${head}</li>`;
+  let rows = '';
+  list.forEach((s, i) => {
+    const prev = list[i - 1];
+    if (prev && prev.end != null) {
+      const gap = minuteOf(s.start) - minuteOf(prev.end);
+      if (gap >= MIN) rows += `<li class="brk"><span>☕ Break</span><span>${fmtDur(gap)}</span></li>`;
+    }
+    rows += punchRow(s);
+  });
+  return `<li class="${cls}">${head}<ul class="punches">${rows}</ul></li>`;
+}
+
+function punchRow(s) {
+  const isFresh = side => fresh && fresh.id === s.id && fresh.side === side ? ' fresh' : '';
+  const inStamp = stampHTML(s.start, 'in' + isFresh('in'));
+  let outStamp;
+  if (s.end == null) {
+    outStamp = `<span class="now-mark"><span class="live-dot" aria-hidden="true"></span>now</span>`;
+  } else {
+    const plus = daysBetween(s.start, s.end);
+    outStamp = stampHTML(s.end, 'out' + isFresh('out'), plus > 0 ? `<sup>+${plus}</sup>` : '');
+  }
+  return `<li><button type="button" class="punch" data-edit="${s.id}" aria-label="Edit ${describe(s)}">
+    <span class="times">${inStamp}<span class="dash">–</span>${outStamp}</span>
+    <span class="pdur" data-live="sess|${s.id}"></span></button></li>`;
+}
+
+function stampHTML(t, cls, extra = '') {
+  const p = timeParts(t);
+  // A tiny fixed tilt per stamp, like ink from a real time clock.
+  const x = Math.sin((t / MIN) * 12.9898) * 43758.5453;
+  const rot = (((x - Math.floor(x)) - .5) * 1.6).toFixed(2);
+  return `<span class="stamp ${cls}" style="--rot:${rot}deg">${dots(p.main)}${p.ap ? `<small>${p.ap}</small>` : ''}${extra}</span>`;
+}
+
+// Fills in every number on screen that changes while you're clocked in.
+function updateLive(now) {
+  const t = totals(now);
+  const today = dayStart(now), ws = weekStart(now);
+  for (const el of $$('[data-live]')) {
+    const [kind, arg] = el.dataset.live.split('|');
+    let text = '';
+    if (kind === 'today') text = fmtDur(t.day.get(today) || 0);
+    else if (kind === 'week') text = fmtDur(t.week.get(ws) || 0);
+    else if (kind === 'weekpay') { const p = payFor(t.week.get(ws) || 0); text = p ? 'Est. ' + money.format(p.pay) : ''; }
+    else if (kind === 'sess') text = fmtDur(t.sess.get(arg) || 0);
+    else if (kind === 'day') text = fmtDur(t.day.get(+arg) || 0);
+    else if (kind === 'wk') text = fmtDur(t.week.get(+arg) || 0);
+    else if (kind === 'wkhrs') text = fmtHrs(t.week.get(+arg) || 0) + ' hrs';
+    else if (kind === 'wkpay') { const p = payFor(t.week.get(+arg) || 0); text = p ? money.format(p.pay) : ''; }
+    else if (kind === 'wkot') text = otText(payFor(t.week.get(+arg) || 0));
+    if (el.textContent !== text) el.textContent = text;
+  }
+}
+
+function tick() {
+  const now = Date.now();
+  if (dayKey(now) !== shownDay) { render(); return; }
+  renderDigits(now);
+  if (openSession()) { updateLive(now); renderWarning(now); }
+}
+function loop() {
+  tick();
+  setTimeout(loop, 1000 - (Date.now() % 1000) + 15);
+}
+
+/* ================= Changing data (with undo) ================= */
+
+function commit(change, message) {
+  const before = JSON.stringify(state.sessions);
+  change();
+  sortSessions(state.sessions);
+  save();
+  render();
+  if (message) toast(message, () => {
+    state.sessions = JSON.parse(before);
+    save();
+    render();
+    toast('Undone');
+  });
+}
+
+let lockedUntil = 0;
+function punch() {
+  const now = Date.now();
+  if (now < lockedUntil) return;
+  lockedUntil = now + LOCK_MS;
+  punchBtn.classList.add('locked');
+  setTimeout(() => punchBtn.classList.remove('locked'), LOCK_MS);
+  tapFeedback();
+  const open = openSession();
+  if (open) {
+    const end = Math.max(now, open.start);
+    fresh = { id: open.id, side: 'out' };
+    commit(() => { open.end = end; }, `Clocked out. ${fmtDur(dur({ start: open.start, end }, now))} logged.`);
+  } else {
+    const s = { id: newId(), start: now, end: null };
+    fresh = { id: s.id, side: 'in' };
+    commit(() => { state.sessions.push(s); }, `Clocked in at ${fmtTime(now)}`);
+  }
+}
+
+function tapFeedback() {
+  try {
+    if (navigator.vibrate) { navigator.vibrate(12); return; }
+    // iPhone (iOS 18+): flipping a hidden switch gives a light haptic tap.
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.setAttribute('switch', '');
+    label.appendChild(input);
+    label.style.display = 'none';
+    document.body.appendChild(label);
+    label.click();
+    label.remove();
+  } catch (e) { /* no haptics here */ }
+}
+
+function overlapping(c, ignoreId, now) {
+  const cEnd = c.end == null ? Infinity : c.end;
+  for (const s of state.sessions) {
+    if (s.id === ignoreId) continue;
+    const sEnd = s.end == null ? now : s.end;
+    if (c.start < sEnd && s.start < cEnd) return s;
+  }
+  return null;
+}
+
+function formMsg(form, { preview = '', error = '' } = {}) {
+  const p = $('[data-preview]', form), e = $('[data-error]', form);
+  if (p) p.textContent = preview;
+  if (e) e.textContent = error;
+}
+
+/* ---------- Add a shift you forgot to clock ---------- */
+
+let addTried = false;
+
+function openAdd() {
+  addForm.reset();
+  addTried = false;
+  const f = addForm.elements;
+  f.date.value = dayKey(Date.now());
+  f.date.max = dayKey(Date.now());
+  breakFields.hidden = true;
+  refreshAdd();
+  addDlg.showModal();
+}
+
+function readAdd() {
+  const f = addForm.elements;
+  const date = f.date.value, tin = f.tin.value, tout = f.tout.value;
+  if (!date || !tin || !tout) return { error: 'Pick a date, a clock-in time, and a clock-out time.', incomplete: true };
+  if (tout === tin) return { error: "Clock-out can't be the same time as clock-in." };
+  const nextDay = t => (t < tin ? 1 : 0);   // times before clock-in belong to the next morning
+  const start = fromParts(date, tin);
+  const end = fromParts(date, tout, nextDay(tout));
+  let pieces = [{ start, end }];
+  if (f.hasBreak.checked) {
+    const bs = f.bs.value, be = f.be.value;
+    if (!bs || !be) return { error: 'Add when the break started and ended, or turn the break switch off.', incomplete: true };
+    const b1 = fromParts(date, bs, nextDay(bs)), b2 = fromParts(date, be, nextDay(be));
+    if (!(start < b1 && b1 < b2 && b2 < end)) return { error: 'The break has to start and end between clock-in and clock-out.' };
+    pieces = [{ start, end: b1 }, { start: b2, end }];
+  }
+  const now = Date.now();
+  if (end > now + MIN) return { error: "That clock-out time hasn't happened yet." };
+  for (const p of pieces) {
+    const hit = overlapping(p, null, now);
+    if (hit) return { error: `That overlaps ${describe(hit)}. Edit or delete that one first.` };
+  }
+  return { pieces, worked: pieces.reduce((a, p) => a + dur(p, now), 0), overnight: daysBetween(start, end) > 0 };
+}
+
+function refreshAdd() {
+  const r = readAdd();
+  if (r.pieces) {
+    let msg = `Adds ${fmtDur(r.worked)} to ${fmtShortDate.format(r.pieces[0].start)}.`;
+    if (r.pieces.length > 1) msg += ' The break isn’t counted.';
+    if (r.overnight) msg += ' Clock-out is the next day.';
+    formMsg(addForm, { preview: msg });
+  } else {
+    formMsg(addForm, { error: addTried || !r.incomplete ? r.error : '' });
+  }
+}
+
+addForm.addEventListener('input', refreshAdd);
+addForm.addEventListener('change', e => {
+  if (e.target.name === 'hasBreak') breakFields.hidden = !e.target.checked;
+  refreshAdd();
+});
+addForm.addEventListener('submit', e => {
+  e.preventDefault();
+  addTried = true;
+  const r = readAdd();
+  if (!r.pieces) { refreshAdd(); return; }
+  addDlg.close();
+  commit(() => {
+    for (const p of r.pieces) state.sessions.push({ id: newId(), start: p.start, end: p.end });
+  }, `Added ${fmtDur(r.worked)} on ${fmtShortDate.format(r.pieces[0].start)}`);
+});
+
+/* ---------- Edit or delete one clock-in/clock-out pair ---------- */
+
+let editingId = null, editTried = false;
+
+function openEdit(id) {
+  const s = state.sessions.find(x => x.id === id);
+  if (!s) return;
+  editingId = id;
+  editTried = false;
+  const f = editForm.elements;
+  f.date.value = dayKey(s.start);
+  f.date.max = dayKey(Date.now());
+  f.tin.value = hhmm(s.start);
+  f.tout.value = s.end == null ? '' : hhmm(s.end);
+  editTitle.textContent = s.end == null ? 'Edit current shift' : 'Edit times';
+  editHint.textContent = s.end == null ? 'Leave clock-out blank if you’re still on the clock.' : '';
+  refreshEdit();
+  editDlg.showModal();
+}
+
+function readEdit() {
+  const s = state.sessions.find(x => x.id === editingId);
+  if (!s) return { error: 'That entry no longer exists.' };
+  const f = editForm.elements;
+  const date = f.date.value, tin = f.tin.value, tout = f.tout.value;
+  if (!date || !tin) return { error: 'Pick a date and a clock-in time.', incomplete: true };
+  // Unchanged times keep their exact original value.
+  const start = (date === dayKey(s.start) && tin === hhmm(s.start)) ? s.start : fromParts(date, tin);
+  let end = null;
+  if (tout) {
+    if (tout === tin) return { error: "Clock-out can't be the same time as clock-in." };
+    end = fromParts(date, tout, tout < tin ? 1 : 0);
+    if (s.end != null && hhmm(s.end) === tout && dayKey(s.end) === dayKey(end)) end = s.end;
+  } else if (s.end != null) {
+    return { error: 'Add a clock-out time.', incomplete: true };
+  }
+  const now = Date.now();
+  if (start > now + MIN) return { error: "That clock-in time hasn't happened yet." };
+  if (end != null && end > now + MIN) return { error: "That clock-out time hasn't happened yet." };
+  if (end != null && end <= start) return { error: 'Clock-out has to be after clock-in.' };
+  const hit = overlapping({ start, end }, s.id, now);
+  if (hit) return { error: `That overlaps ${describe(hit)}. Edit or delete that one first.` };
+  return { s, start, end };
+}
+
+function refreshEdit() {
+  const r = readEdit();
+  if (r.s) {
+    const now = Date.now();
+    const worked = dur({ start: r.start, end: r.end }, now);
+    let msg = r.end == null ? `On the clock for ${fmtDur(worked)} so far.` : `${fmtDur(worked)} worked.`;
+    if (r.end != null && daysBetween(r.start, r.end) > 0) msg += ' Clock-out is the next day.';
+    formMsg(editForm, { preview: msg });
+  } else {
+    formMsg(editForm, { error: editTried || !r.incomplete ? r.error : '' });
+  }
+}
+
+editForm.addEventListener('input', refreshEdit);
+editForm.addEventListener('change', refreshEdit);
+editForm.addEventListener('submit', e => {
+  e.preventDefault();
+  editTried = true;
+  const r = readEdit();
+  if (!r.s) { refreshEdit(); return; }
+  editDlg.close();
+  if (r.start === r.s.start && r.end === r.s.end) return;
+  const id = r.s.id;
+  const wasOpen = r.s.end == null;
+  commit(() => {
+    const s = state.sessions.find(x => x.id === id);
+    s.start = r.start;
+    s.end = r.end;
+  }, wasOpen && r.end != null ? `Clocked out at ${fmtTime(r.end)}` : 'Changes saved');
+});
+deleteBtn.addEventListener('click', () => {
+  const s = state.sessions.find(x => x.id === editingId);
+  editDlg.close();
+  if (!s) return;
+  commit(() => { state.sessions = state.sessions.filter(x => x.id !== s.id); }, `Deleted ${describe(s)}`);
+});
+
+/* ---------- Settings ---------- */
+
+function openSettings() {
+  const f = setForm.elements;
+  f.rate.value = state.rate == null ? '' : state.rate.toFixed(2);
+  f.ot.checked = state.overtime;
+  formMsg(setForm);
+  updateSettingsInfo();
+  setDlg.showModal();
+}
+
+function updateSettingsInfo() {
+  lastExportEl.textContent = state.lastExport ? `Last backup: ${fmtShortDate.format(state.lastExport)}` : 'No backup yet.';
+  wipeBtn.disabled = state.sessions.length === 0;
+}
+
+function applyRate() {
+  const raw = setForm.elements.rate.value.trim().replace(/[$,\s]/g, '');
+  let next = null;
+  if (raw !== '') {
+    const v = Number(raw);
+    if (!Number.isFinite(v) || v <= 0 || v >= 10000) {
+      formMsg(setForm, { error: 'Enter your hourly rate as a number, like 16.50.' });
+      return false;
+    }
+    next = Math.round(v * 100) / 100;
+  }
+  formMsg(setForm);
+  if (next !== state.rate) { state.rate = next; save(); render(); }
+  return true;
+}
+
+setForm.elements.rate.addEventListener('change', applyRate);
+setForm.elements.ot.addEventListener('change', () => { state.overtime = setForm.elements.ot.checked; save(); render(); });
+setForm.addEventListener('submit', e => { e.preventDefault(); if (applyRate()) setDlg.close(); });
+setDlg.addEventListener('close', applyRate);
+
+function wipeAll() {
+  if (!state.sessions.length) return;
+  if (!confirm('Delete every shift you’ve logged? You’ll have a few seconds to undo.')) return;
+  setDlg.close();
+  commit(() => { state.sessions = []; }, 'Deleted all shifts');
+}
+
+/* ---------- Backup: export and restore (CSV) ---------- */
+
+function csvCell(v) {
+  const s = String(v == null ? '' : v);
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
+function buildCSV() {
+  const rows = [['Date', 'Day', 'Clock In', 'Clock Out', 'Hours', 'Duration', 'Week Of', 'Start (ISO)', 'End (ISO)']];
+  for (const s of state.sessions) {
+    const plus = s.end == null ? 0 : daysBetween(s.start, s.end);
+    const d = s.end == null ? null : dur(s, s.end);
+    rows.push([
+      dayKey(s.start),
+      fmtWeekday.format(s.start),
+      fmtTime(s.start),
+      s.end == null ? '' : fmtTime(s.end) + (plus ? ` (+${plus} day)` : ''),
+      d == null ? '' : fmtHrs(d),
+      d == null ? '' : `${Math.floor(d / HOUR)}:${pad(Math.floor(d / MIN) % 60)}`,
+      dayKey(weekStart(s.start)),
+      new Date(s.start).toISOString(),
+      s.end == null ? '' : new Date(s.end).toISOString()
+    ]);
+  }
+  return '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
+}
+
+async function exportBackup() {
+  const name = `hours-backup-${dayKey(Date.now())}.csv`;
+  const csv = buildCSV();
+  let file = null;
+  try { file = new File([csv], name, { type: 'text/csv' }); } catch (e) {}
+  if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file] });
+      markExported();
+      return;
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;   // closed the share sheet
+    }
+  }
+  const url = URL.createObjectURL(file || new Blob([csv], { type: 'text/csv' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  markExported();
+}
+
+function markExported() {
+  state.lastExport = Date.now();
+  save();
+  updateSettingsInfo();
+}
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [], cell = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false; }
+      else cell += c;
+    } else if (c === '"') quoted = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(cell); rows.push(row); row = []; cell = '';
+    } else cell += c;
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+
+function readBackup(text) {
+  const rows = parseCSV(text.replace(/^﻿/, ''));
+  if (!rows.length) return { error: 'That file is empty.' };
+  const head = rows[0].map(h => h.trim().toLowerCase());
+  const si = head.indexOf('start (iso)'), ei = head.indexOf('end (iso)');
+  if (si < 0 || ei < 0) return { error: "That file isn't an Hours backup. Pick a file made with Export backup." };
+  const seen = new Set(state.sessions.map(s => s.start));
+  const add = [];
+  let dupes = 0;
+  for (const r of rows.slice(1)) {
+    const st = Date.parse((r[si] || '').trim()), en = Date.parse((r[ei] || '').trim());
+    if (!Number.isFinite(st) || !Number.isFinite(en) || en <= st) continue;
+    if (seen.has(st)) { dupes++; continue; }
+    seen.add(st);
+    add.push({ id: newId(), start: st, end: en });
+  }
+  return { add, dupes };
+}
+
+importFile.addEventListener('change', async () => {
+  const file = importFile.files && importFile.files[0];
+  importFile.value = '';
+  if (!file) return;
+  let text;
+  try { text = await file.text(); } catch (e) { formMsg(setForm, { error: "Couldn't open that file." }); return; }
+  const res = readBackup(text);
+  if (res.error) { formMsg(setForm, { error: res.error }); return; }
+  setDlg.close();
+  if (!res.add.length) {
+    toast(res.dupes ? 'Nothing new to restore. Everything in that backup is already here.' : 'That backup has no entries in it.');
+    return;
+  }
+  const n = res.add.length;
+  commit(() => { state.sessions.push(...res.add); },
+    `Restored ${n} ${n === 1 ? 'entry' : 'entries'}${res.dupes ? `, skipped ${res.dupes} already here` : ''}`);
+});
+
+/* ---------- Toast with undo ---------- */
+
+let toastTimer = null, undoFn = null;
+
+function toast(message, onUndo) {
+  toastMsg.textContent = message;
+  undoFn = onUndo || null;
+  toastUndo.hidden = !onUndo;
+  toastEl.hidden = false;
+  requestAnimationFrame(() => toastEl.classList.add('show'));
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, onUndo ? 6000 : 3500);
+}
+
+function hideToast() {
+  toastEl.classList.remove('show');
+  undoFn = null;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { if (!toastEl.classList.contains('show')) toastEl.hidden = true; }, 300);
+}
+
+toastUndo.addEventListener('click', () => {
+  const f = undoFn;
+  hideToast();
+  if (f) f();
+});
+
+/* ================= Wiring ================= */
+
+punchBtn.addEventListener('click', punch);
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-action],[data-edit],[data-close]');
+  if (!t) return;
+  if (t.dataset.edit) { openEdit(t.dataset.edit); return; }
+  if (t.hasAttribute('data-close')) { t.closest('dialog').close(); return; }
+  switch (t.dataset.action) {
+    case 'add': openAdd(); break;
+    case 'settings': openSettings(); break;
+    case 'export': exportBackup(); break;
+    case 'wipe': wipeAll(); break;
+    case 'fix': { const o = openSession(); if (o) openEdit(o.id); break; }
+    case 'dismiss-hint':
+      try { localStorage.setItem(HINT_KEY, '1'); } catch (_) {}
+      installHint.hidden = true;
+      break;
+  }
+});
+
+// Tap outside a sheet to close it.
+for (const dlg of $$('dialog')) dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+// Remember which earlier weeks are expanded.
+document.addEventListener('toggle', e => {
+  const d = e.target;
+  if (!(d instanceof HTMLDetailsElement) || !d.dataset.week) return;
+  if (d.open) openWeeks.add(+d.dataset.week); else openWeeks.delete(+d.dataset.week);
+}, true);
+
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') render(); });
+window.addEventListener('pageshow', e => { if (e.persisted) render(); });
+window.addEventListener('storage', e => { if (e.key === STORE_KEY) { state = load(); render(); } });
+
+$('#version').textContent = `Version ${APP_VERSION}`;
+
+(function showInstallHint() {
+  const standalone = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let dismissed = false;
+  try { dismissed = localStorage.getItem(HINT_KEY) === '1'; } catch (_) {}
+  installHint.hidden = !(ios && !standalone && !dismissed);
+})();
+
+render();
+loop();
+
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+}
+</script>
+</body>
+</html>
