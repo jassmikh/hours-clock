@@ -570,7 +570,7 @@ dialog.sheet::backdrop { background: rgba(4, 9, 7, .58); }
 'use strict';
 
 /* ================= Settings ================= */
-const APP_VERSION = '1.1';
+const APP_VERSION = '1.2';
 const STORE_KEY = 'hours.v1';
 const HINT_KEY = 'hours.hintDismissed';
 const MIN = 60 * 1000;
@@ -696,8 +696,10 @@ function payFor(ms) {
   return { pay: (hrs - ot) * state.rate + ot * state.rate * 1.5, ot };
 }
 
-// Rough take-home for a single NYC resident with a standard W-4 (2026 rates).
-// Weekly pay is treated as if every week of the year looked like this one.
+// Take-home for a single NYC resident with a standard W-4, following payroll withholding
+// (2026 rates): each paycheck is withheld as if every week of the year paid the same.
+// Checked against a real paystub: federal, Social Security, Medicare and state matched to
+// the cent; city withholding runs about 6.6% above the tax tables, so it is scaled to match.
 const FED = [[12400, .10], [50400, .12], [105700, .22], [201775, .24], [256225, .32], [640600, .35], [Infinity, .37]];
 const NYS = [[8500, .039], [11700, .044], [13900, .0515], [80650, .054], [215400, .059], [1077550, .0685], [Infinity, .0965]];
 const NYC = [[12000, .03078], [25000, .03762], [50000, .03819], [Infinity, .03876]];
@@ -714,8 +716,8 @@ function takeHome(gross) {
   if (!(gross > 0)) return 0;
   const yearly = gross * 52;
   const federal = bracketTax(Math.max(0, yearly - 16100), FED) / 52;
-  const state = bracketTax(Math.max(0, yearly - 8000), NYS) / 52;
-  const city = bracketTax(Math.max(0, yearly - 8000), NYC) / 52;
+  const state = bracketTax(Math.max(0, yearly - 7400), NYS) / 52;
+  const city = bracketTax(Math.max(0, yearly - 7400), NYC) * 1.066 / 52;
   const socialSecurityMedicare = gross * .0765;
   const paidFamilyLeave = gross * .00432;
   const disability = Math.min(gross * .005, .60);
