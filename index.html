@@ -343,6 +343,9 @@ body.on .punch-btn {
 .calc-result:empty { display: none; }
 .calc-result strong { color: var(--cream); font-weight: 650; }
 .calc-rate { color: #b3b0f5; text-align: left; max-width: none; margin-top: 6px; }
+.calc .field input[type="time"] { font-size: 18px; }
+.sl-break { margin-top: 12px; }
+.calc + .calc { margin-top: 30px; }
 
 /* ---------- toast + install hint ---------- */
 .toast {
@@ -513,6 +516,19 @@ dialog.sheet::backdrop { background: rgba(4, 9, 7, .58); }
     <p class="calc-result" id="calcResult" aria-live="polite"></p>
     <button type="button" class="rate-link calc-rate" data-action="settings" id="calcRate" hidden>Add your hourly rate to use the calculator</button>
   </section>
+
+  <section class="calc" id="shiftCalc" aria-labelledby="shiftCalcTitle">
+    <h2 class="section-title" id="shiftCalcTitle">Shift length</h2>
+    <p class="calc-intro">Enter a start and end time to see how long the shift is.</p>
+    <div class="calc-fields">
+      <label class="field"><span>Start</span><input type="time" id="slStart" aria-describedby="slResult"></label>
+      <label class="field"><span>End</span><input type="time" id="slEnd" aria-describedby="slResult"></label>
+    </div>
+    <label class="field sl-break"><span>Unpaid break, in minutes</span>
+      <input type="text" id="slBreak" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="slResult">
+    </label>
+    <p class="calc-result" id="slResult" aria-live="polite"></p>
+  </section>
 </div>
 
 <div class="install-hint" id="installHint" hidden>
@@ -597,7 +613,7 @@ dialog.sheet::backdrop { background: rgba(4, 9, 7, .58); }
 'use strict';
 
 /* ================= Settings ================= */
-const APP_VERSION = '1.4';
+const APP_VERSION = '1.5';
 const STORE_KEY = 'hours.v1';
 const HINT_KEY = 'hours.hintDismissed';
 const MIN = 60 * 1000;
@@ -818,6 +834,7 @@ function render() {
   updateLive(now);
   fresh = null;
   if (typeof calcRefresh === 'function') calcRefresh();
+  if (typeof slRefresh === 'function') slRefresh();
 }
 
 function renderMachine(now) {
@@ -1397,6 +1414,31 @@ function calcRefresh() {
 }
 calcHours.addEventListener('input', () => { calcFrom = 'hours'; calcRefresh(); });
 calcNet.addEventListener('input', () => { calcFrom = 'net'; calcRefresh(); });
+
+/* ---------- Shift length calculator ---------- */
+
+const slStart = $('#slStart'), slEnd = $('#slEnd'), slBreak = $('#slBreak'), slResult = $('#slResult');
+
+function slRefresh() {
+  const a = slStart.value, b = slEnd.value;
+  const rawBreak = slBreak.value.trim();
+  const brk = rawBreak === '' ? 0 : (/^\d+$/.test(rawBreak) ? +rawBreak : NaN);
+  if (!a || !b) { slResult.textContent = ''; return; }
+  if (!Number.isFinite(brk)) { slResult.textContent = 'Enter the break as whole minutes, like 30.'; return; }
+  const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  let span = toMin(b) - toMin(a);
+  const overnight = span <= 0;
+  if (overnight) span += 24 * 60;          // an end time earlier than the start is the next day
+  const worked = span - brk;
+  if (worked <= 0) { slResult.textContent = 'The break is as long as the whole shift.'; return; }
+  let t = `<strong>${fmtDur(worked * MIN)}</strong> worked (${(worked / 60).toFixed(2)} hrs)`;
+  if (brk) t += `, after a ${fmtDur(brk * MIN)} break`;
+  t += '.';
+  if (overnight) t += ' Ends the next day.';
+  if (state.rate != null) t += ` Earns ${money.format(worked / 60 * state.rate)} before taxes at ${money.format(state.rate)}/hr.`;
+  slResult.innerHTML = t;
+}
+for (const el of [slStart, slEnd, slBreak]) { el.addEventListener('input', slRefresh); el.addEventListener('change', slRefresh); }
 
 /* ---------- Toast with undo ---------- */
 
